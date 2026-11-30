@@ -60,7 +60,7 @@ def save_goal_to_db(user_name, goal_name, target, current):
         conn.execute(
             text("INSERT INTO saved_goals (user_name, goal_name, target_amount, saved_amount) VALUES (:u, :g, :t, :c)"),
             {"u": user_name, "g": goal_name, "t": target, "c": current})
-    st.cache_data.clear()
+    st.cache_data.clear() # ИСПРАВЛЕНИЕ: Теперь цель сразу появляется в списке
 
 @st.cache_data(ttl=30)
 def get_saved_goals(user_name):
@@ -287,7 +287,8 @@ texts = {
         "league_desc": "Соревнуйся с другими!",
         "shop_title": "🛒 Магазин", "shop_desc": "Трать кристаллы на улучшение профиля.", "theme_default": "Классика",
         "theme_neon": "Неон",
-        "theme_light": "Светлая", "theme_space": "Космос", "theme_dark": "Ночная", "cost_label": "Стоимость: {cost} 💎",
+        "theme_light": "Светлая", "theme_space": "Космос", "theme_dark": "Ночная", "theme_cyberpunk": "Киберпанк",
+        "cost_label": "Стоимость: {cost} 💎",
         "buy_btn": "Купить за {cost} 💎", "owned_btn": "Уже куплено ✅", "not_enough": "Не хватает кристаллов!",
         "btn_next_game": "Идём к цели ➡️", "btn_next_knowledge": "Идём в Базу знаний ➡️",
         "btn_next_league": "Идём в Рейтинг ➡️",
@@ -300,7 +301,7 @@ texts = {
         "share_reward_done": "✅ Награда за рекламу получена!", "records_title": "🏅 Личные рекорды",
         "rec_streak": "Максимальный стрик",
         "rec_level": "Максимальный уровень", "ad_text": "Скопируй текст ниже и отправь другу:",
-        "level_progress": "Прогресс до следующего уровня",
+        "level_progress": "Прогресс до следующего уровня: {curr}/100 (осталось {left} XP)",
         "copy_btn": "📋 Скопировать текст", "copied": "✅ Скопировано!", "view_profile": "Профиль соперника",
         "avatar_shop": "🦉 Аватарки", "avatar_desc": "Смени своего совенка!", "theme_shop": "🎨 Темы оформления",
         "theme_desc": "Смени цвета сайта!",
@@ -356,7 +357,9 @@ texts = {
         "no_medals_yet": "Пока нет медалей. Копи стрик, чтобы получить первую! 🔥",
         "activity_7_days": "📅 Активность за 7 дней:",
         "avatar_label": "Аватар",
-        "copy_send_friend": "Скопируй и отправь другу!"
+        "copy_send_friend": "Скопируй и отправь другу!",
+        "freezes_label": "Заморозки",
+        "rating_good": "👍 Отлично", "rating_bad": "👎 Есть проблемы"
     },
     "English": {
         "title": "💰 Questalism", "subtitle": "Your dream. Your path. Your money.",
@@ -383,9 +386,13 @@ texts = {
         "hustle_btn": "Generate idea", "hustle_result": "Try: {idea}. Income: {income} {symbol}.",
         "hustles": [("Dog walking", 5000), ("Homework", 6000), ("Courier", 8000), ("Streaming", 3000),
                     ("Selling", 4000), ("Tutor", 10000), ("PC help", 7000), ("Docs", 6000)],
-        "ach1": "🎯 First step.", "ach2": "💎 Saver.", "ach3": "🥇 Quarter.", "ach4": "🔥 Halfway.", "ach5": "⭐ Almost.",
-        "ach6": "🏆 Marathoner.", "ach7": "🚀 Sprinter.", "ach8": "💪 Worker.", "ach9": "👑 High income.",
-        "ach10": "🎓 Student.",
+        "ach1": "🎯 First step — you started saving.", "ach2": "💎 Saver — save over 1000 per month.",
+        "ach3": "🥇 Quarter — you are 25% to your goal.", "ach4": "🔥 Halfway — you are halfway there.",
+        "ach5": "⭐ Almost — 25% left.", "ach6": "🏆 Marathoner — your goal is for a year or more.",
+        "ach7": "🚀 Sprinter — you will reach your goal in less than 6 months.",
+        "ach8": "💪 Worker — you have extra income.",
+        "ach9": "👑 High income — you earn over 10K.",
+        "ach10": "🎓 Student — you study and save at the same time.",
         "milestone_10": "10%", "milestone_25": "25%", "milestone_50": "50%", "milestone_75": "75%",
         "milestone_100": "100%",
         "milestone_done": "✅ Done", "milestone_wait": "🔒 Ahead",
@@ -402,7 +409,8 @@ texts = {
         "league_desc": "Compete with others!",
         "shop_title": "🛒 Shop", "shop_desc": "Spend crystals to upgrade profile.", "theme_default": "Classic",
         "theme_neon": "Neon",
-        "theme_light": "Light", "theme_space": "Space", "theme_dark": "Night", "cost_label": "Cost: {cost} 💎",
+        "theme_light": "Light", "theme_space": "Space", "theme_dark": "Night", "theme_cyberpunk": "Cyberpunk",
+        "cost_label": "Cost: {cost} 💎",
         "buy_btn": "Buy for {cost} 💎", "owned_btn": "Owned ✅", "not_enough": "Not enough crystals!",
         "btn_next_game": "Go to Quest ➡️", "btn_next_knowledge": "Go to Knowledge ➡️",
         "btn_next_league": "Go to Rating ➡️",
@@ -411,7 +419,8 @@ texts = {
         "btn_claim_calc": "🎯 Complete quest", "btn_claim_read": "💡 Get tip", "btn_share_reward": "📲 Copy and get 20 💎",
         "share_reward_done": "✅ Ad reward received!", "records_title": "🏅 Records", "rec_streak": "Max Streak",
         "rec_level": "Max Level",
-        "ad_text": "Copy the text below:", "level_progress": "Progress to next level", "copy_btn": "📋 Copy text",
+        "ad_text": "Copy the text below:", "level_progress": "Progress to next level: {curr}/100 ({left} XP left)",
+        "copy_btn": "📋 Copy text",
         "copied": "✅ Copied!",
         "view_profile": "Rival's profile", "avatar_shop": "🦉 Avatars", "avatar_desc": "Change your owl!",
         "theme_shop": "🎨 Themes", "theme_desc": "Change colors!",
@@ -460,7 +469,9 @@ texts = {
         "no_medals_yet": "No medals yet. Build your streak to get the first one! 🔥",
         "activity_7_days": "📅 Activity for 7 days:",
         "avatar_label": "Avatar",
-        "copy_send_friend": "Copy and send to a friend!"
+        "copy_send_friend": "Copy and send to a friend!",
+        "freezes_label": "Freezes",
+        "rating_good": "👍 Great", "rating_bad": "👎 Has issues"
     }
 }
 
@@ -559,6 +570,9 @@ elif current_theme == "space":
 elif current_theme == "dark":
     bg_css = "linear-gradient(135deg, #232526 0%, #414345 100%)"
     btn_color = "#e0e0e0"
+elif current_theme == "cyberpunk":
+    bg_css = "linear-gradient(135deg, #000000 0%, #1a0b2e 50%, #ff003c 100%)"
+    btn_color = "#00ffcc"
 else:
     bg_css = "radial-gradient(circle at 10% 20%, #2b1055 0%, #000000 90%)"
     btn_color = "#6c5ce7"
@@ -686,13 +700,13 @@ if st.session_state.page == "home":
             <div style="font-size: 50px; margin-bottom: 10px;">{current_avatar}</div>
             <h2>👤 {t['dash_level']} {level}</h2>
             <p>{t['dash_xp']}: {xp}</p>
-            <p>🔥 {t['streak_label']}: {streak} {t['days']} (🧊 {streak_freeze})</p>
+            <p>🔥 {t['streak_label']}: {streak} {t['days']} (🧊 {t['freezes_label']}: {streak_freeze})</p>
             <p>💎 {t['crystals_label']}: {crystals}</p>
         </div>
         """, unsafe_allow_html=True)
 
         xp_for_next = (level * 100) - xp
-        st.write(f"{t['level_progress']}: {xp % 100} / 100 ({xp_for_next} XP left)")
+        st.write(t["level_progress"].format(curr=xp % 100, left=xp_for_next))
         st.progress((xp % 100) / 100)
 
         # Календарь активности (последние 7 дней)
@@ -1171,7 +1185,7 @@ elif st.session_state.page == "game":
     with st.form("feedback_form"):
         col_f1, col_f2 = st.columns([1, 1])
         with col_f1:
-            rating = st.radio("Оцени сайт:", ["👍 Отлично", "👎 Есть проблемы"], horizontal=True,
+            rating = st.radio("Оцени сайт:", [t["rating_good"], t["rating_bad"]], horizontal=True,
                               label_visibility="collapsed")
         with col_f2:
             fb_text = st.text_input(t["feedback_placeholder"], label_visibility="collapsed")
@@ -1200,7 +1214,7 @@ elif st.session_state.page == "shop":
     st.subheader(t["promo_title"])
     col_p1, col_p2 = st.columns([3, 1])
     with col_p1:
-        promo_input = st.text_input(t["promo_input"], label_visibility="collapsed", placeholder="START2026")
+        promo_input = st.text_input(t["promo_input"], label_visibility="collapsed") # Убрали START2026 из подсказки
     with col_p2:
         if st.button(t["promo_btn"], use_container_width=True):
             if apply_promo(user_name, promo_input.strip()):
@@ -1250,11 +1264,12 @@ elif st.session_state.page == "shop":
         ("light", t["theme_light"], 35),
         ("neon", t["theme_neon"], 50),
         ("space", t["theme_space"], 100),
-        ("dark", t["theme_dark"], 0)
+        ("dark", t["theme_dark"], 0),
+        ("cyberpunk", t["theme_cyberpunk"], 75)  # Добавили 6-ю тему
     ]
 
     for i, (theme_id, theme_name, cost) in enumerate(themes):
-        col = [col1, col2, col3, col1, col2][i]
+        col = [col1, col2, col3, col1, col2, col3][i]
         with col:
             st.markdown(f"""
             <div class="shop-item">
