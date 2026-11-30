@@ -60,7 +60,7 @@ def save_goal_to_db(user_name, goal_name, target, current):
         conn.execute(
             text("INSERT INTO saved_goals (user_name, goal_name, target_amount, saved_amount) VALUES (:u, :g, :t, :c)"),
             {"u": user_name, "g": goal_name, "t": target, "c": current})
-    st.cache_data.clear() # ИСПРАВЛЕНИЕ: Теперь цель сразу появляется в списке
+    st.cache_data.clear()
 
 @st.cache_data(ttl=30)
 def get_saved_goals(user_name):
@@ -359,7 +359,8 @@ texts = {
         "avatar_label": "Аватар",
         "copy_send_friend": "Скопируй и отправь другу!",
         "freezes_label": "Заморозки",
-        "rating_good": "👍 Отлично", "rating_bad": "👎 Есть проблемы"
+        "rating_good": "👍 Отлично", "rating_bad": "👎 Есть проблемы",
+        "delete_goal_btn": "Удалить"
     },
     "English": {
         "title": "💰 Questalism", "subtitle": "Your dream. Your path. Your money.",
@@ -396,12 +397,9 @@ texts = {
         "milestone_10": "10%", "milestone_25": "25%", "milestone_50": "50%", "milestone_75": "75%",
         "milestone_100": "100%",
         "milestone_done": "✅ Done", "milestone_wait": "🔒 Ahead",
-        "why_save": "Why save", "why1": "• Financial freedom.", "why2": "• Dreams come true.", "why3": "• Confidence.",
-        "why4": "• Future habit.",
-        "spend_less": "Spend less", "spend1": "• 24-hour rule.", "spend2": "• Shopping list.",
-        "spend3": "• Coffee at home.", "spend4": "• Subscriptions.", "spend5": "• Impulse.",
-        "psychology": "Psychology", "psy1": "• Automation.", "psy2": "• Visualization.", "psy3": "• Small steps.",
-        "psy4": "• Support.", "psy5": "• Forgiveness.",
+        "why_save": "Why save", "why1": "• Financial freedom: you don't depend on parents for small things.", "why2": "• Dreams come true: buying what you've wanted for a long time.", "why3": "• Confidence: you know you have a safety net.", "why4": "• Future: the habit of saving stays with you forever.",
+        "spend_less": "Spend less", "spend1": "• 24-hour rule: if you want an impulse buy, wait a day.", "spend2": "• Shopping list: go to the store only with a list.", "spend3": "• Coffee at home: make drinks yourself.", "spend4": "• Subscriptions: check which services you actually use.", "spend5": "• Impulse: don't buy when you're angry.",
+        "psychology": "Psychology", "psy1": "• Automation: save money immediately.", "psy2": "• Visualization: put a picture of your goal somewhere visible.", "psy3": "• Small steps: better to save 100 rubles than 0.", "psy4": "• Support: tell a friend about your goal.", "psy5": "• Forgiveness: if you overspent, don't beat yourself up.",
         "feature": "💡 Tip", "feature_btn": "Get tip",
         "tips": ["Start with $1.", "Write goal.", "Compare to self.", "Save 10%.", "Start today."],
         "dash_hello": "Hello, {name}!", "dash_level": "Level", "dash_xp": "⭐ XP", "dash_daily": "📅 Daily Quests",
@@ -471,7 +469,8 @@ texts = {
         "avatar_label": "Avatar",
         "copy_send_friend": "Copy and send to a friend!",
         "freezes_label": "Freezes",
-        "rating_good": "👍 Great", "rating_bad": "👎 Has issues"
+        "rating_good": "👍 Great", "rating_bad": "👎 Has issues",
+        "delete_goal_btn": "Delete"
     }
 }
 
@@ -651,9 +650,9 @@ with col_lang:
                     label_visibility="collapsed")
 t = texts[lang]
 
-with col_streak: st.write(f"🔥 **{streak}**")
+with col_streak: st.write(f"🔥 **{streak} {t['days']}**")
 with col_xp: st.write(f"⭐ **{xp} XP**")
-with col_cryst: st.write(f"💎 **{crystals}**")
+with col_cryst: st.write(f"💎 **{crystals} {t['crystals_label']}**")
 
 if "page" not in st.session_state: st.session_state.page = "home"
 
@@ -846,7 +845,7 @@ elif st.session_state.page == "league":
                     o_xp, o_crys, o_streak, o_av = opp_stats
                     col_o1, col_o2, col_o3 = st.columns(3)
                     col_o1.metric("XP", o_xp)
-                    col_o2.metric("💎", o_crys)
+                    col_o2.metric(f"💎 {t['crystals_label']}", o_crys)
                     col_o3.metric("🔥", f"{o_streak} {t['days']}")
                     st.write(f"{t['avatar_label']}: {o_av}")
                 
@@ -964,7 +963,9 @@ elif st.session_state.page == "game":
         # --- ПОДРАБОТКА ---
         st.header(t["jobs_header"])
         
+        # ИСПРАВЛЕНИЕ: Добавили seed, чтобы идеи менялись
         if st.button(t["hustle_btn"]):
+            random.seed()
             idea, income = random.choice(t["hustles"])
             st.markdown(f'<div class="hustle-box">💡 {t["hustle_result"].format(idea=idea, income=income, symbol=symbol)}</div>', unsafe_allow_html=True)
 
@@ -1160,7 +1161,7 @@ elif st.session_state.page == "game":
             progress_g = min(g_saved / g_target, 1.0) if g_target > 0 else 0
             st.write(f"{g_name} — {g_saved:,.0f} / {g_target:,.0f} ({progress_g * 100:.1f}%)")
             st.progress(progress_g)
-            if st.button("Удалить" if lang == "Русский" else "Delete", key=f"del_{g_id}"):
+            if st.button(t["delete_goal_btn"], key=f"del_{g_id}"):
                 delete_goal(g_id)
                 st.rerun()
 
