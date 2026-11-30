@@ -352,7 +352,11 @@ texts = {
         "promo_input": "Введи промокод", "promo_btn": "Активировать",
         "promo_success": "✅ Промокод активирован! +100 💎", "promo_error": "❌ Неверный промокод или уже использован.",
         "medals_title": "🏅 Мои медали", "medal_3": "🥉 3 дня со мной", "medal_7": "🥈 Неделя силы", "medal_30": "🥇 Месяц дисциплины",
-        "nudge_btn": "👋 Напомнить", "nudge_text_1": "Эй, {name}, ты где? Твоя цель сама себя не накопит!", "nudge_text_2": "{name}, твой стрик плачет! 😭", "nudge_text_3": "Пора вернуться в игру, {name}! 🚀", "nudge_text_4": "{name}, я тебя обгоняю в рейтинге! 🏃‍♂️💨"
+        "nudge_btn": "👋 Напомнить", "nudge_text_1": "Эй, {name}, ты где? Твоя цель сама себя не накопит!", "nudge_text_2": "{name}, твой стрик плачет! 😭", "nudge_text_3": "Пора вернуться в игру, {name}! 🚀", "nudge_text_4": "{name}, я тебя обгоняю в рейтинге! 🏃‍♂️💨",
+        "no_medals_yet": "Пока нет медалей. Копи стрик, чтобы получить первую! 🔥",
+        "activity_7_days": "📅 Активность за 7 дней:",
+        "avatar_label": "Аватар",
+        "copy_send_friend": "Скопируй и отправь другу!"
     },
     "English": {
         "title": "💰 Questalism", "subtitle": "Your dream. Your path. Your money.",
@@ -452,7 +456,11 @@ texts = {
         "promo_input": "Enter promo code", "promo_btn": "Activate",
         "promo_success": "✅ Promo activated! +100 💎", "promo_error": "❌ Invalid or already used promo code.",
         "medals_title": "🏅 My Medals", "medal_3": "🥉 3 days streak", "medal_7": "🥈 Week of power", "medal_30": "🥇 Month of discipline",
-        "nudge_btn": "👋 Nudge", "nudge_text_1": "Hey, {name}, where are you? Your goal won't save itself!", "nudge_text_2": "{name}, your streak is crying! 😭", "nudge_text_3": "Time to get back in the game, {name}! 🚀", "nudge_text_4": "{name}, I'm beating you in the rating! 🏃‍♂️💨"
+        "nudge_btn": "👋 Nudge", "nudge_text_1": "Hey, {name}, where are you? Your goal won't save itself!", "nudge_text_2": "{name}, your streak is crying! 😭", "nudge_text_3": "Time to get back in the game, {name}! 🚀", "nudge_text_4": "{name}, I'm beating you in the rating! 🏃‍♂️💨",
+        "no_medals_yet": "No medals yet. Build your streak to get the first one! 🔥",
+        "activity_7_days": "📅 Activity for 7 days:",
+        "avatar_label": "Avatar",
+        "copy_send_friend": "Copy and send to a friend!"
     }
 }
 
@@ -667,7 +675,7 @@ if st.session_state.page == "home":
     if medals_html:
         st.markdown(medals_html, unsafe_allow_html=True)
     else:
-        st.caption("Пока нет медалей. Копи стрик, чтобы получить первую! 🔥")
+        st.caption(t["no_medals_yet"])
     
     st.write("---")
 
@@ -689,7 +697,7 @@ if st.session_state.page == "home":
 
         # Календарь активности (последние 7 дней)
         st.write("---")
-        st.write("📅 Активность за 7 дней:")
+        st.write(t["activity_7_days"])
         today = date.today()
         cols_cal = st.columns(7)
         for i in range(7):
@@ -826,14 +834,14 @@ elif st.session_state.page == "league":
                     col_o1.metric("XP", o_xp)
                     col_o2.metric("💎", o_crys)
                     col_o3.metric("🔥", f"{o_streak} {t['days']}")
-                    st.write(f"Аватар: {o_av}")
+                    st.write(f"{t['avatar_label']}: {o_av}")
                 
                 # --- НАПОМИНАНИЯ (Б) ---
                 if st.button(t["nudge_btn"], key=f"nudge_{name}"):
                     nudge_options = [t["nudge_text_1"], t["nudge_text_2"], t["nudge_text_3"], t["nudge_text_4"]]
                     random_nudge = random.choice(nudge_options).format(name=name)
                     st.code(random_nudge, language="text")
-                    st.caption("Скопируй и отправь другу!")
+                    st.caption(t["copy_send_friend"])
 
     st.write("---")
 
@@ -1323,7 +1331,7 @@ elif st.session_state.page == "knowledge":
         st.rerun()
 
 # ==========================================
-# СТРАНИЦА 5: СЛОВАРЬ
+# СТРАНИЦА 5: СЛОВАРЬ (ИЗМЕНЕНО НА АККОРДЕОН)
 # ==========================================
 elif st.session_state.page == "dictionary":
     st.title(t["dict_title"])
@@ -1332,7 +1340,8 @@ elif st.session_state.page == "dictionary":
 
     current_terms = texts[lang]["dict_terms"]
     for term, definition in current_terms.items():
-        st.markdown(f"**{term}**: {definition}")
+        with st.expander(term):
+            st.write(definition)
 
     st.write("---")
     st.success(t["wish"])
