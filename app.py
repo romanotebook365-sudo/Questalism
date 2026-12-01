@@ -231,7 +231,7 @@ texts = {
     "Русский": {
         "title": "💰 Questalism", "subtitle": "Твоя мечта. Твой путь. Твои деньги.",
         "nav_home": "🏠 Главная", "nav_game": "🎮 Квест", "nav_league": "🏆 Рейтинг", "nav_shop": "🛒 Магазин",
-        "nav_knowledge": "📚 База", "nav_dictionary": "📖 Словарь",
+        "nav_knowledge": "📚 База",
         "who": "Кто ты?", "teen": "Подросток", "adult": "Взрослый", "age": "Сколько тебе лет?",
         "goal_header": "1. Твоя цель", "goal_input": "На что копишь?", "currency": "Валюта",
         "rub": "Рубли (₽)", "usd": "Доллары ($)", "target": "Сколько стоит?",
@@ -282,8 +282,8 @@ texts = {
         "feature": "💡 Совет дня", "feature_btn": "Получить совет",
         "tips": ["Начни с 100 рублей.", "Запиши цель.", "Сравни себя с собой вчерашним.", "Отложи 10%.",
                  "Не жди понедельника."],
-        "dash_hello": "Привет, {name}!", "dash_level": "Уровень", "dash_xp": "⭐ Опыт", "dash_daily": "📅 Задания дня",
-        "streak_label": "Стрик", "days": "дней", "crystals_label": "Кристаллы", "league_title": "🏆 Рейтинг",
+        "dash_hello": "Привет, {name}!", "dash_level": "Уровень", "dash_xp": "⭐ Очков опыта", "dash_daily": "📅 Задания дня",
+        "streak_label": "Стрик", "days": "дней", "crystals_label": "Кристаллов", "league_title": "🏆 Рейтинг",
         "league_desc": "Соревнуйся с другими!",
         "shop_title": "🛒 Магазин", "shop_desc": "Трать кристаллы на улучшение профиля.", "theme_default": "Классика",
         "theme_neon": "Неон",
@@ -301,13 +301,13 @@ texts = {
         "share_reward_done": "✅ Награда за рекламу получена!", "records_title": "🏅 Личные рекорды",
         "rec_streak": "Максимальный стрик",
         "rec_level": "Максимальный уровень", "ad_text": "Скопируй текст ниже и отправь другу:",
-        "level_progress": "Прогресс до следующего уровня: {curr}/100 (осталось {left} XP)",
+        "level_progress": "Прогресс до следующего уровня: {curr}/100 (осталось {left} очков)",
         "copy_btn": "📋 Скопировать текст", "copied": "✅ Скопировано!", "view_profile": "Профиль соперника",
         "avatar_shop": "🦉 Аватарки", "avatar_desc": "Смени своего совенка!", "theme_shop": "🎨 Темы оформления",
         "theme_desc": "Смени цвета сайта!",
         "quest_map": "🗺️ Твой путь", "q_step1": "Поставить цель", "q_step2": "Рассчитать срок",
         "q_step3": "Прочитать совет", "q_step4": "Поделиться",
-        "dict_title": "📖 Финансовый словарь", "dict_desc": "Базовые термины, которые пригодятся в жизни.",
+        "dict_title": "📚 База знаний", "dict_desc": "Полезные термины и советы.",
         "dict_terms": {
             "Бюджет": "План доходов и расходов.", "Активы и пассивы": "Активы приносят деньги, пассивы забирают.",
             "Доход": "Активный (работа) и пассивный (проценты).", "Подушка безопасности": "Резерв на 3-6 месяцев.",
@@ -370,7 +370,7 @@ texts = {
     "English": {
         "title": "💰 Questalism", "subtitle": "Your dream. Your path. Your money.",
         "nav_home": "🏠 Home", "nav_game": "🎮 Quest", "nav_league": "🏆 Rating", "nav_shop": "🛒 Shop",
-        "nav_knowledge": "📚 Knowledge", "nav_dictionary": "📖 Dictionary",
+        "nav_knowledge": "📚 Knowledge",
         "who": "Who are you?", "teen": "Teenager", "adult": "Adult", "age": "Age?",
         "goal_header": "1. Goal", "goal_input": "Saving for?", "currency": "Currency",
         "rub": "Rubles (₽)", "usd": "Dollars ($)", "target": "Cost?",
@@ -407,7 +407,7 @@ texts = {
         "psychology": "Psychology", "psy1": "• Automation: save money immediately.", "psy2": "• Visualization: put a picture of your goal somewhere visible.", "psy3": "• Small steps: better to save 100 rubles than 0.", "psy4": "• Support: tell a friend about your goal.", "psy5": "• Forgiveness: if you overspent, don't beat yourself up.",
         "feature": "💡 Tip", "feature_btn": "Get tip",
         "tips": ["Start with $1.", "Write goal.", "Compare to self.", "Save 10%.", "Start today."],
-        "dash_hello": "Hello, {name}!", "dash_level": "Level", "dash_xp": "⭐ XP", "dash_daily": "📅 Daily Quests",
+        "dash_hello": "Hello, {name}!", "dash_level": "Level", "dash_xp": "⭐ Experience points", "dash_daily": "📅 Daily Quests",
         "streak_label": "Streak", "days": "days", "crystals_label": "Crystals", "league_title": "🏆 Rating",
         "league_desc": "Compete with others!",
         "shop_title": "🛒 Shop", "shop_desc": "Spend crystals to upgrade profile.", "theme_default": "Classic",
@@ -429,7 +429,7 @@ texts = {
         "theme_shop": "🎨 Themes", "theme_desc": "Change colors!",
         "quest_map": "🗺️ Your Path", "q_step1": "Set a goal", "q_step2": "Calculate term", "q_step3": "Read a tip",
         "q_step4": "Share result",
-        "dict_title": "📖 Dictionary", "dict_desc": "Basic terms you need in life.",
+        "dict_title": "📚 Knowledge Base", "dict_desc": "Useful terms and tips.",
         "dict_terms": {
             "Budget": "Income/expense plan.", "Assets & Liabilities": "Assets bring money, liabilities take.",
             "Income": "Active (work) and passive (interest).", "Emergency Fund": "Reserve for 3-6 months.",
@@ -661,7 +661,7 @@ with col_lang:
 t = texts[lang]
 
 with col_streak: st.write(f"🔥 **{streak} {t['days']}**")
-with col_xp: st.write(f"⭐ **{xp} XP**")
+with col_xp: st.write(f"⭐ **{xp} {t['dash_xp']}**")
 with col_cryst: st.write(f"💎 **{crystals} {t['crystals_label']}**")
 
 if "page" not in st.session_state: st.session_state.page = "home"
@@ -674,13 +674,12 @@ def nav_button(text, page_name, current_page):
             st.session_state.page = page_name
             st.rerun()
 
-nav1, nav2, nav3, nav4, nav5, nav6 = st.columns(6)
+nav1, nav2, nav3, nav4, nav5 = st.columns(5)
 with nav1: nav_button(t["nav_home"], "home", st.session_state.page)
 with nav2: nav_button(t["nav_game"], "game", st.session_state.page)
 with nav3: nav_button(t["nav_league"], "league", st.session_state.page)
 with nav4: nav_button(t["nav_shop"], "shop", st.session_state.page)
 with nav5: nav_button(t["nav_knowledge"], "knowledge", st.session_state.page)
-with nav6: nav_button(t["nav_dictionary"], "dictionary", st.session_state.page)
 
 # ==========================================
 # СТРАНИЦА 0: ГЛАВНАЯ
@@ -734,7 +733,7 @@ if st.session_state.page == "home":
         st.write("---")
         st.subheader(t["daily_quests_title"])
         
-        # Сброс заданий (БЕЗ МОРГАНИЯ)
+        # Сброс заданий (БЕЗ МОРГАНИЯ) - ТЕПЕРЬ СРАБАТЫВАЕТ ВЕЗДЕ
         today_str = date.today().isoformat()
         if last_daily_reset != today_str:
             with engine.begin() as conn:
@@ -844,7 +843,7 @@ elif st.session_state.page == "league":
         st.markdown(f"""
         <div class="league-row {row_class}">
             <span>{medal} {p_avatar} {name}</span>
-            <span>⭐ {p_xp} XP</span>
+            <span>⭐ {p_xp} {t['dash_xp']}</span>
         </div>
         """, unsafe_allow_html=True)
 
@@ -854,8 +853,8 @@ elif st.session_state.page == "league":
                 if opp_stats:
                     o_xp, o_crys, o_streak, o_av = opp_stats
                     col_o1, col_o2, col_o3 = st.columns(3)
-                    col_o1.metric("XP", o_xp)
-                    col_o2.metric(f"💎 {t['crystals_label']}", o_crys)
+                    col_o1.metric(t['dash_xp'], f"{o_xp} {t['dash_xp']}")
+                    col_o2.metric("💎", f"{o_crys} {t['crystals_label']}")
                     col_o3.metric("🔥", f"{o_streak} {t['days']}")
                     st.write(f"{t['avatar_label']}: {o_av}")
                 
@@ -1329,12 +1328,22 @@ elif st.session_state.page == "shop":
         st.rerun()
 
 # ==========================================
-# СТРАНИЦА 4: БАЗА ЗНАНИЙ
+# СТРАНИЦА 4: БАЗА ЗНАНИЙ (ОБЪЕДИНЕНА СО СЛОВАРЕМ)
 # ==========================================
 elif st.session_state.page == "knowledge":
-    if "current_tip" not in st.session_state:
-        st.session_state.current_tip = None
+    st.title(t["dict_title"])
+    st.write(t["dict_desc"])
+    st.divider()
 
+    # --- СЛОВАРЬ В ВИДЕ АККОРДЕОНА ---
+    current_terms = texts[lang]["dict_terms"]
+    for term, definition in current_terms.items():
+        with st.expander(f"📖 {term}"):
+            st.write(definition)
+
+    st.write("---")
+    
+    # --- БАЗА ЗНАНИЙ ---
     st.header(t["speed_up"])
     st.info(
         "Введи данные в разделе 'Твой квест', чтобы увидеть персональные расчеты." if lang == "Русский" else "Enter data in 'Your Quest' to see personalized calculations.")
@@ -1375,24 +1384,6 @@ elif st.session_state.page == "knowledge":
 
         if st.session_state.current_tip:
             st.success(f"💡 {st.session_state.current_tip}")
-
-    st.write("---")
-    if st.button(t["btn_next_dict"], use_container_width=True):
-        st.session_state.page = "dictionary"
-        st.rerun()
-
-# ==========================================
-# СТРАНИЦА 5: СЛОВАРЬ (ИЗМЕНЕНО НА АККОРДЕОН)
-# ==========================================
-elif st.session_state.page == "dictionary":
-    st.title(t["dict_title"])
-    st.write(t["dict_desc"])
-    st.divider()
-
-    current_terms = texts[lang]["dict_terms"]
-    for term, definition in current_terms.items():
-        with st.expander(term):
-            st.write(definition)
 
     st.write("---")
     st.success(t["wish"])
