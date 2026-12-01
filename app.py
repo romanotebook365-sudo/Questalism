@@ -360,7 +360,12 @@ texts = {
         "copy_send_friend": "Скопируй и отправь другу!",
         "freezes_label": "Заморозки",
         "rating_good": "👍 Отлично", "rating_bad": "👎 Есть проблемы",
-        "delete_goal_btn": "Удалить"
+        "delete_goal_btn": "Удалить",
+        "purchase_impact_title": "💸 А что если потратить?",
+        "purchase_impact_desc": "Введи сумму импульсивной покупки, и узнай, на сколько она отодвинет твою цель.",
+        "purchase_amount": "Сумма покупки",
+        "purchase_impact_result": "Эта покупка отодвинет твою цель на **{days} дней** (на {months} мес.).",
+        "no_impact": "Это незначительная сумма, она не сильно повлияет на срок."
     },
     "English": {
         "title": "💰 Questalism", "subtitle": "Your dream. Your path. Your money.",
@@ -470,7 +475,12 @@ texts = {
         "copy_send_friend": "Copy and send to a friend!",
         "freezes_label": "Freezes",
         "rating_good": "👍 Great", "rating_bad": "👎 Has issues",
-        "delete_goal_btn": "Delete"
+        "delete_goal_btn": "Delete",
+        "purchase_impact_title": "💸 What if I spend it?",
+        "purchase_impact_desc": "Enter the amount of an impulse purchase and see how many days it will delay your goal.",
+        "purchase_amount": "Purchase amount",
+        "purchase_impact_result": "This purchase will delay your goal by **{days} days** ({months} mo.).",
+        "no_impact": "This is a small amount, it won't affect the term much."
     }
 }
 
@@ -890,6 +900,24 @@ elif st.session_state.page == "game":
     if "extra" not in st.session_state: st.session_state.extra = 0
     if "hide_numbers" not in st.session_state: st.session_state.hide_numbers = False
 
+    # --- МОИ ЦЕЛИ (ПЕРЕМЕЩЕНО НАВЕРХ) ---
+    st.subheader(t["my_goals"])
+    my_goals = get_saved_goals(user_name)
+    if not my_goals:
+        st.info(t["no_goals"])
+    else:
+        for g_id, g_name, g_target, g_saved in my_goals:
+            progress_g = min(g_saved / g_target, 1.0) if g_target > 0 else 0
+            col_g1, col_g2 = st.columns([4, 1])
+            with col_g1:
+                st.write(f"**{g_name}** — {g_saved:,.0f} / {g_target:,.0f} ({progress_g * 100:.1f}%)")
+                st.progress(progress_g)
+            with col_g2:
+                if st.button(t["delete_goal_btn"], key=f"del_{g_id}", use_container_width=True):
+                    delete_goal(g_id)
+                    st.rerun()
+    st.write("---")
+
     col_hide1, col_hide2 = st.columns([3, 1])
     with col_hide2:
         if st.button(t["hide_btn"] if not st.session_state.hide_numbers else t["show_btn"], use_container_width=True):
@@ -1045,6 +1073,27 @@ elif st.session_state.page == "game":
         st.progress(progress)
         if not st.session_state.hide_numbers: st.write(f"{t['you_at']} {progress * 100:.1f}{t['to_goal']}")
 
+        # --- ФИЧА "А ЧТО ЕСЛИ ПОТРАТИТЬ" ---
+        if not st.session_state.hide_numbers:
+            st.write("---")
+            st.subheader(t["purchase_impact_title"])
+            st.write(t["purchase_impact_desc"])
+            purchase_amount = st.number_input(t["purchase_amount"], min_value=0, value=0, step=500, key="purchase_input")
+            
+            if purchase_amount > 0:
+                new_current = st.session_state.current - purchase_amount
+                if new_current < 0:
+                    new_current = 0
+                new_months = (st.session_state.target - new_current) / total_monthly
+                delay_months = new_months - months
+                delay_days = delay_months * 30
+                
+                if delay_days > 1:
+                    st.error(t["purchase_impact_result"].format(days=int(delay_days), months=f"{delay_months:.1f}"))
+                else:
+                    st.info(t["no_impact"])
+            st.write("---")
+
         if not st.session_state.hide_numbers:
             if st.button(t["save_goal_btn"], use_container_width=True):
                 save_goal_to_db(user_name, st.session_state.goal, st.session_state.target, st.session_state.current)
@@ -1150,20 +1199,6 @@ elif st.session_state.page == "game":
         st.write("---")
     else:
         st.warning(t["warning"])
-
-    st.write("---")
-    st.subheader(t["my_goals"])
-    my_goals = get_saved_goals(user_name)
-    if not my_goals:
-        st.info(t["no_goals"])
-    else:
-        for g_id, g_name, g_target, g_saved in my_goals:
-            progress_g = min(g_saved / g_target, 1.0) if g_target > 0 else 0
-            st.write(f"{g_name} — {g_saved:,.0f} / {g_target:,.0f} ({progress_g * 100:.1f}%)")
-            st.progress(progress_g)
-            if st.button(t["delete_goal_btn"], key=f"del_{g_id}"):
-                delete_goal(g_id)
-                st.rerun()
 
     st.write("---")
     st.subheader(t["safety_title"])
