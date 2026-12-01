@@ -282,7 +282,7 @@ texts = {
         "feature": "💡 Совет дня", "feature_btn": "Получить совет",
         "tips": ["Начни с 100 рублей.", "Запиши цель.", "Сравни себя с собой вчерашним.", "Отложи 10%.",
                  "Не жди понедельника."],
-        "dash_hello": "Привет, {name}!", "dash_level": "Уровень", "dash_xp": "⭐ Очков опыта", "dash_daily": "📅 Задания дня",
+        "dash_hello": "Привет, {name}!", "dash_level": "Уровень", "dash_xp": "Очков опыта", "dash_daily": "📅 Задания дня",
         "streak_label": "Стрик", "days": "дней", "crystals_label": "Кристаллов", "league_title": "🏆 Рейтинг",
         "league_desc": "Соревнуйся с другими!",
         "shop_title": "🛒 Магазин", "shop_desc": "Трать кристаллы на улучшение профиля.", "theme_default": "Классика",
@@ -407,7 +407,7 @@ texts = {
         "psychology": "Psychology", "psy1": "• Automation: save money immediately.", "psy2": "• Visualization: put a picture of your goal somewhere visible.", "psy3": "• Small steps: better to save 100 rubles than 0.", "psy4": "• Support: tell a friend about your goal.", "psy5": "• Forgiveness: if you overspent, don't beat yourself up.",
         "feature": "💡 Tip", "feature_btn": "Get tip",
         "tips": ["Start with $1.", "Write goal.", "Compare to self.", "Save 10%.", "Start today."],
-        "dash_hello": "Hello, {name}!", "dash_level": "Level", "dash_xp": "⭐ Experience points", "dash_daily": "📅 Daily Quests",
+        "dash_hello": "Hello, {name}!", "dash_level": "Level", "dash_xp": "Experience points", "dash_daily": "📅 Daily Quests",
         "streak_label": "Streak", "days": "days", "crystals_label": "Crystals", "league_title": "🏆 Rating",
         "league_desc": "Compete with others!",
         "shop_title": "🛒 Shop", "shop_desc": "Spend crystals to upgrade profile.", "theme_default": "Classic",
@@ -1331,6 +1331,8 @@ elif st.session_state.page == "shop":
 # СТРАНИЦА 4: БАЗА ЗНАНИЙ (ОБЪЕДИНЕНА СО СЛОВАРЕМ)
 # ==========================================
 elif st.session_state.page == "knowledge":
+    if "current_tip" not in st.session_state: st.session_state.current_tip = None # ИСПРАВЛЕНИЕ ОШИБКИ
+    
     st.title(t["dict_title"])
     st.write(t["dict_desc"])
     st.divider()
