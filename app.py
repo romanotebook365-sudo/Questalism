@@ -97,11 +97,11 @@ def buy_streak_freeze(name):
 
 def apply_promo(name, code):
     with engine.begin() as conn:
-        if code == "START2026":
+        if code == "NEWYEAR2027": # НОВЫЙ ПРОМОКОД
             promo_used = conn.execute(text("SELECT promo_used FROM users WHERE name = :name"), {"name": name}).fetchone()[0]
-            if promo_used != "START2026":
+            if promo_used != "NEWYEAR2027":
                 conn.execute(
-                    text("UPDATE users SET crystals = crystals + 100, promo_used = 'START2026' WHERE name = :name"),
+                    text("UPDATE users SET crystals = crystals + 100, promo_used = 'NEWYEAR2027' WHERE name = :name"),
                     {"name": name})
                 st.cache_data.clear()
                 return True
@@ -237,7 +237,8 @@ texts = {
         "rub": "Рубли (₽)", "usd": "Доллары ($)", "target": "Сколько стоит?",
         "data_header": "2. Твои данные", "current": "Сколько есть сейчас?",
         "monthly": "Сколько можешь откладывать в месяц?", "custom": "Своё", "custom_input": "Введи сумму:",
-        "jobs_header": "3. Твоя подработка", "choose": "Выбери", "no": "Нет", "own_job": "Своя подработка",
+        "jobs_header": "3. Твоя работа", "jobs_header_teen": "3. Твоя подработка", 
+        "choose": "Выбери", "no": "Нет", "own_job": "Своя работа",
         "salary": "Сколько ты зарабатываешь?", "result": "🏆 Твой результат", "calc_btn": "Рассчитать",
         "target_label": "Цель", "term_label": "Срок", "inflation_label": "С инфляцией",
         "inflation_info": "Инфляция — это подорожание денег в будущем.", "months": "мес.",
@@ -255,12 +256,15 @@ texts = {
         "hustle_result": "Тебе подойдет: {idea}. Примерный доход: {income} {symbol}.",
         "hustles": [("Выгул собак", 5000), ("Помощь с уроками", 6000), ("Курьер", 8000), ("Стриминг", 3000),
                     ("Продажа вещей", 4000), ("Репетиторство", 10000), ("Компьютеры", 7000), ("Документы", 6000)],
-        "ach1": "🎯 Первый шаг — ты начал копить.", "ach2": "💎 Сберегатель — откладываешь больше 1000 в месяц.",
+        "jobs": [("Нет", 0), ("Врач", 80000), ("Учитель", 50000), ("Инженер", 70000), ("Программист", 100000),
+                        ("Менеджер", 60000), ("Дизайнер", 65000), ("Маркетолог", 55000), ("Бухгалтер", 50000),
+                        ("Юрист", 90000), ("Своя работа", 0)],
+        "ach1": "🎯 Первый шаг — ты начал копить.", "ach2": "💎 Сберегатель — откладываешь больше $12.5 в месяц.",
         "ach3": "🥇 Четверть пути — ты прошёл 25% к цели.", "ach4": "🔥 Половина — ты на середине пути.",
         "ach5": "⭐ Почти у цели — осталось 25%.", "ach6": "🏆 Марафонец — твоя цель на год и больше.",
         "ach7": "🚀 Спринтер — ты добьешься цели меньше чем за 6 месяцев.",
         "ach8": "💪 Работяга — у тебя есть дополнительный доход.",
-        "ach9": "👑 Высокий доход — ты зарабатываешь больше 10K.",
+        "ach9": "👑 Высокий доход — ты зарабатываешь больше $125.",
         "ach10": "🎓 Школьник — ты учишься и копишь одновременно.",
         "milestone_10": "10% — Первый шаг", "milestone_25": "25% — Четверть пути", "milestone_50": "50% — Экватор",
         "milestone_75": "75% — Финиш близко", "milestone_100": "100% — Покупка!", "milestone_done": "✅ Пройдено",
@@ -340,6 +344,8 @@ texts = {
         "challenge_desc": "Отложи сегодня 100 ₽ на свою цель. Это формирует привычку!",
         "challenge_btn": "✅ Я отложил 100 ₽ (+30 XP, +30 💎)",
         "challenge_done": "✅ Ты выполнил челлендж дня! Возвращайся завтра.",
+        "challenge_desc_usd": "Отложи сегодня $1.25 (100 ₽) на свою цель. Это формирует привычку!",
+        "challenge_btn_usd": "✅ Я отложил $1.25 (+30 XP, +30 💎)",
         "feedback_title": "💬 Обратная связь",
         "feedback_desc": "Насколько тебе удобно пользоваться сайтом? Есть что улучшить?",
         "feedback_placeholder": "Напиши свои мысли...", "feedback_btn": "Отправить отзыв",
@@ -376,7 +382,8 @@ texts = {
         "rub": "Rubles (₽)", "usd": "Dollars ($)", "target": "Cost?",
         "data_header": "2. Data", "current": "Current savings?",
         "monthly": "How much can you save per month?", "custom": "Custom", "custom_input": "Amount:",
-        "jobs_header": "3. Job", "choose": "Choose", "no": "None", "own_job": "Own",
+        "jobs_header": "3. Your job", "jobs_header_teen": "3. Your part-time job", 
+        "choose": "Choose", "no": "None", "own_job": "Own work",
         "salary": "Earn?", "result": "🏆 Result", "calc_btn": "Calculate",
         "target_label": "Goal", "term_label": "Term", "inflation_label": "Inflation",
         "inflation_info": "Inflation is price rise.", "months": "mo.",
@@ -392,19 +399,22 @@ texts = {
         "hustle_btn": "Generate idea", "hustle_result": "Try: {idea}. Income: {income} {symbol}.",
         "hustles": [("Dog walking", 5000), ("Homework", 6000), ("Courier", 8000), ("Streaming", 3000),
                     ("Selling", 4000), ("Tutor", 10000), ("PC help", 7000), ("Docs", 6000)],
-        "ach1": "🎯 First step — you started saving.", "ach2": "💎 Saver — save over 1000 per month.",
+        "jobs": [("None", 0), ("Doctor", 80000), ("Teacher", 50000), ("Engineer", 70000), ("Programmer", 100000),
+                        ("Manager", 60000), ("Designer", 65000), ("Marketer", 55000), ("Accountant", 50000),
+                        ("Lawyer", 90000), ("Own work", 0)],
+        "ach1": "🎯 First step — you started saving.", "ach2": "💎 Saver — save over $12.5 per month.",
         "ach3": "🥇 Quarter — you are 25% to your goal.", "ach4": "🔥 Halfway — you are halfway there.",
         "ach5": "⭐ Almost — 25% left.", "ach6": "🏆 Marathoner — your goal is for a year or more.",
         "ach7": "🚀 Sprinter — you will reach your goal in less than 6 months.",
         "ach8": "💪 Worker — you have extra income.",
-        "ach9": "👑 High income — you earn over 10K.",
+        "ach9": "👑 High income — you earn over $125.",
         "ach10": "🎓 Student — you study and save at the same time.",
         "milestone_10": "10%", "milestone_25": "25%", "milestone_50": "50%", "milestone_75": "75%",
         "milestone_100": "100%",
         "milestone_done": "✅ Done", "milestone_wait": "🔒 Ahead",
         "why_save": "Why save", "why1": "• Financial freedom: you don't depend on parents for small things.", "why2": "• Dreams come true: buying what you've wanted for a long time.", "why3": "• Confidence: you know you have a safety net.", "why4": "• Future: the habit of saving stays with you forever.",
         "spend_less": "Spend less", "spend1": "• 24-hour rule: if you want an impulse buy, wait a day.", "spend2": "• Shopping list: go to the store only with a list.", "spend3": "• Coffee at home: make drinks yourself.", "spend4": "• Subscriptions: check which services you actually use.", "spend5": "• Impulse: don't buy when you're angry.",
-        "psychology": "Psychology", "psy1": "• Automation: save money immediately.", "psy2": "• Visualization: put a picture of your goal somewhere visible.", "psy3": "• Small steps: better to save 100 rubles than 0.", "psy4": "• Support: tell a friend about your goal.", "psy5": "• Forgiveness: if you overspent, don't beat yourself up.",
+        "psychology": "Psychology", "psy1": "• Automation: save money immediately.", "psy2": "• Visualization: put a picture of your goal somewhere visible.", "psy3": "• Small steps: better to save $1 than 0.", "psy4": "• Support: tell a friend about your goal.", "psy5": "• Forgiveness: if you overspent, don't beat yourself up.",
         "feature": "💡 Tip", "feature_btn": "Get tip",
         "tips": ["Start with $1.", "Write goal.", "Compare to self.", "Save 10%.", "Start today."],
         "dash_hello": "Hello, {name}!", "dash_level": "Level", "dash_xp": "Experience points", "dash_daily": "📅 Daily Quests",
@@ -456,6 +466,8 @@ texts = {
         "privacy_btn": "🔒 Privacy Policy",
         "challenge_title": "🔥 Daily Challenge", "challenge_desc": "Save 100 ₽ today for your goal. It builds a habit!",
         "challenge_btn": "✅ I saved 100 ₽ (+30 XP, +30 💎)", "challenge_done": "✅ You completed today's challenge!",
+        "challenge_desc_usd": "Save $1.25 (100 ₽) today for your goal. It builds a habit!",
+        "challenge_btn_usd": "✅ I saved $1.25 (+30 XP, +30 💎)",
         "feedback_title": "💬 Feedback", "feedback_desc": "How convenient is the site? Anything to improve?",
         "feedback_placeholder": "Write your thoughts...", "feedback_btn": "Send feedback",
         "feedback_done": "✅ Thanks for your feedback!",
@@ -925,24 +937,13 @@ elif st.session_state.page == "game":
 
     if not st.session_state.hide_numbers:
         user_type = st.radio(t["who"], [t["teen"], t["adult"]], horizontal=True)
-        if lang == "Русский":
-            if user_type == t["teen"]:
-                jobs = [("Нет", 0), ("Промоутер", 3000), ("Курьер", 8000), ("Репетитор", 10000), ("Официант", 12000),
-                        ("Фриланс", 15000), ("Мойка машин", 7000), ("Выгул собак", 5000), ("Помощь с уроками", 6000),
-                        ("Продажа вещей", 4000), ("Стриминг", 3000), ("Своя подработка", 0)]
-            else:
-                jobs = [("Нет", 0), ("Врач", 80000), ("Учитель", 50000), ("Инженер", 70000), ("Программист", 100000),
-                        ("Менеджер", 60000), ("Дизайнер", 65000), ("Маркетолог", 55000), ("Бухгалтер", 50000),
-                        ("Юрист", 90000), ("Своя работа", 0)]
+        
+        if user_type == t["teen"]:
+            jobs_list = t["hustles"]
+            jobs_header = t["jobs_header_teen"]
         else:
-            if user_type == t["teen"]:
-                jobs = [("None", 0), ("Promoter", 3000), ("Courier", 8000), ("Tutor", 10000), ("Waiter", 12000),
-                        ("Freelance", 15000), ("Car wash", 7000), ("Dog walking", 5000), ("Homework help", 6000),
-                        ("Selling stuff", 4000), ("Streaming", 3000), ("Own part-time job", 0)]
-            else:
-                jobs = [("None", 0), ("Doctor", 80000), ("Teacher", 50000), ("Engineer", 70000), ("Programmer", 100000),
-                        ("Manager", 60000), ("Designer", 65000), ("Marketer", 55000), ("Accountant", 50000),
-                        ("Lawyer", 90000), ("Own work", 0)]
+            jobs_list = t["jobs"]
+            jobs_header = t["jobs_header"]
 
         # --- ВЕРНУЛИ КРАСИВУЮ ВЕРСТКУ БЕЗ st.form ---
         st.header(t["goal_header"])
@@ -953,7 +954,7 @@ elif st.session_state.page == "game":
             currency = st.selectbox(t["currency"], [t["rub"], t["usd"]])
         is_usd = (currency == t["usd"])
         symbol = "$" if is_usd else "₽"
-        rate = 90 if is_usd else 1
+        rate = 80 if is_usd else 1 # КУРС 80 РУБ ЗА 1 ДОЛЛАР
 
         st.session_state.target = st.number_input(f"{t['target']} ({symbol})", min_value=0,
                                                   value=st.session_state.target, step=1000)
@@ -988,16 +989,17 @@ elif st.session_state.page == "game":
             st.session_state.monthly = custom
 
         # --- ПОДРАБОТКА ---
-        st.header(t["jobs_header"])
+        st.header(jobs_header)
         
         # ИСПРАВЛЕНИЕ: Добавили seed, чтобы идеи менялись
         if st.button(t["hustle_btn"]):
             random.seed()
-            idea, income = random.choice(t["hustles"])
-            st.markdown(f'<div class="hustle-box">💡 {t["hustle_result"].format(idea=idea, income=income, symbol=symbol)}</div>', unsafe_allow_html=True)
+            idea, income = random.choice(jobs_list)
+            if is_usd: income = income / rate
+            st.markdown(f'<div class="hustle-box">💡 {t["hustle_result"].format(idea=idea, income=f"{income:,.0f}", symbol=symbol)}</div>', unsafe_allow_html=True)
 
-        job_choice = st.selectbox(t["choose"], [j[0] for j in jobs])
-        base_salary = next((j[1] for j in jobs if j[0] == job_choice), 0)
+        job_choice = st.selectbox(t["choose"], [j[0] for j in jobs_list])
+        base_salary = next((j[1] for j in jobs_list if j[0] == job_choice), 0)
         if is_usd: base_salary = base_salary / rate
 
         if job_choice in [t["own_job"]]:
@@ -1015,6 +1017,7 @@ elif st.session_state.page == "game":
         symbol_display = "₽"
         user_type = t["teen"]
         total_monthly = st.session_state.monthly + st.session_state.extra
+        is_usd = False
 
     # --- РАСЧЕТЫ ---
     st.header(t["result"])
@@ -1122,9 +1125,9 @@ elif st.session_state.page == "game":
 
         st.header(t["achievements"])
         ach_conditions = [
-            (progress > 0.01, t["ach1"]), (total_monthly >= 1000, t["ach2"]), (progress >= 0.25, t["ach3"]),
+            (progress > 0.01, t["ach1"]), (total_monthly >= (1000/rate), t["ach2"]), (progress >= 0.25, t["ach3"]),
             (progress >= 0.5, t["ach4"]), (progress >= 0.75, t["ach5"]), (months >= 12, t["ach6"]),
-            (months < 6, t["ach7"]), (st.session_state.extra > 0, t["ach8"]), (total_monthly >= 10000, t["ach9"]),
+            (months < 6, t["ach7"]), (st.session_state.extra > 0, t["ach8"]), (total_monthly >= (10000/rate), t["ach9"]),
             (user_type == t["teen"], t["ach10"]),
         ]
         for unlocked, text_ach in ach_conditions:
@@ -1155,16 +1158,16 @@ elif st.session_state.page == "game":
 
             ccol1, ccol2 = st.columns(2)
             with ccol1:
-                st.metric(t["compound_with"], f"{total:,.0f} ₽")
+                st.metric(t["compound_with"], f"{total:,.0f} {symbol_display}")
             with ccol2:
-                st.metric(t["compound_without"], f"{contributed:,.0f} ₽")
+                st.metric(t["compound_without"], f"{contributed:,.0f} {symbol_display}")
             ccol3, ccol4 = st.columns(2)
             with ccol3:
-                st.metric(t["compound_contributed"], f"{contributed:,.0f} ₽")
+                st.metric(t["compound_contributed"], f"{contributed:,.0f} {symbol_display}")
             with ccol4:
-                st.metric(t["compound_profit"], f"{profit:,.0f} ₽")
+                st.metric(t["compound_profit"], f"{profit:,.0f} {symbol_display}")
 
-            st.success(t["compound_magic"].format(diff=f"{profit:,.0f} ₽"))
+            st.success(t["compound_magic"].format(diff=f"{profit:,.0f} {symbol_display}"))
 
             if balances:
                 df_cc = pd.DataFrame(balances, columns=[t["compound_years"], t["compound_chart"]])
@@ -1209,7 +1212,7 @@ elif st.session_state.page == "game":
         months_safety = st.number_input(t["safety_months"], min_value=1, value=3, step=1)
     if st.button(t["safety_btn"]):
         safety_fund = expenses * months_safety
-        st.success(f"{t['safety_result']} **{safety_fund:,.0f} ₽**")
+        st.success(f"{t['safety_result']} **{safety_fund:,.0f} {symbol_display}**")
     st.caption(t["safety_hint"])
 
     st.write("---")
@@ -1249,7 +1252,7 @@ elif st.session_state.page == "shop":
     st.subheader(t["promo_title"])
     col_p1, col_p2 = st.columns([3, 1])
     with col_p1:
-        promo_input = st.text_input(t["promo_input"], label_visibility="collapsed") # Убрали START2026 из подсказки
+        promo_input = st.text_input(t["promo_input"], label_visibility="collapsed") # Убрали подсказку
     with col_p2:
         if st.button(t["promo_btn"], use_container_width=True):
             if apply_promo(user_name, promo_input.strip()):
