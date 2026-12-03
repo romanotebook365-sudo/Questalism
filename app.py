@@ -719,7 +719,7 @@ if st.session_state.page == "home":
         <div class="profile-card">
             <div style="font-size: 50px; margin-bottom: 10px;">{current_avatar}</div>
             <h2>👤 {t['dash_level']} {level}</h2>
-            <p>{t['dash_xp']}: {xp}</p>
+            <p>⭐ {t['dash_xp']}: {xp}</p>
             <p>🔥 {t['streak_label']}: {streak} {t['days']} (🧊 {t['freezes_label']}: {streak_freeze})</p>
             <p>💎 {t['crystals_label']}: {crystals}</p>
         </div>
@@ -865,8 +865,8 @@ elif st.session_state.page == "league":
                 if opp_stats:
                     o_xp, o_crys, o_streak, o_av = opp_stats
                     col_o1, col_o2, col_o3 = st.columns(3)
-                    col_o1.metric(t['dash_xp'], f"{o_xp} {t['dash_xp']}")
-                    col_o2.metric("💎", f"{o_crys} {t['crystals_label']}")
+                    col_o1.metric(f"⭐ {t['dash_xp']}", f"{o_xp}") # ИСПРАВЛЕНИЕ: Добавили звезду
+                    col_o2.metric(f"💎 {t['crystals_label']}", f"{o_crys}")
                     col_o3.metric("🔥", f"{o_streak} {t['days']}")
                     st.write(f"{t['avatar_label']}: {o_av}")
                 
