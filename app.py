@@ -97,7 +97,7 @@ def buy_streak_freeze(name):
 
 def apply_promo(name, code):
     with engine.begin() as conn:
-        if code == "NEWYEAR2027": # НОВЫЙ ПРОМОКОД
+        if code == "NEWYEAR2027": 
             promo_used = conn.execute(text("SELECT promo_used FROM users WHERE name = :name"), {"name": name}).fetchone()[0]
             if promo_used != "NEWYEAR2027":
                 conn.execute(
@@ -677,6 +677,7 @@ with col_xp: st.write(f"⭐ **{xp} {t['dash_xp']}**")
 with col_cryst: st.write(f"💎 **{crystals} {t['crystals_label']}**")
 
 if "page" not in st.session_state: st.session_state.page = "home"
+if "currency_choice" not in st.session_state: st.session_state.currency_choice = "rub" # ИСПРАВЛЕНИЕ: Сохраняем валюту в session_state
 
 def nav_button(text, page_name, current_page):
     if page_name == current_page:
@@ -791,15 +792,24 @@ if st.session_state.page == "home":
                                           {"name": user_name}).fetchone()[0]
 
         st.write("---")
+        
+        # ИСПРАВЛЕНИЕ: Челлендж дня зависит от выбранной валюты (из session_state)
+        if st.session_state.currency_choice == "usd":
+            chal_desc = t["challenge_desc_usd"]
+            chal_btn = t["challenge_btn_usd"]
+        else:
+            chal_desc = t["challenge_desc"]
+            chal_btn = t["challenge_btn"]
+
         st.markdown(f"""
         <div class="challenge-box">
             <h3>🔥 {t['challenge_title']}</h3>
-            <p>{t['challenge_desc']}</p>
+            <p>{chal_desc}</p>
         </div>
         """, unsafe_allow_html=True)
 
         if last_challenge != today_str:
-            if st.button(t["challenge_btn"], key="claim_challenge", use_container_width=True):
+            if st.button(chal_btn, key="claim_challenge", use_container_width=True):
                 claim_daily_challenge(user_name)
                 st.balloons()
                 st.rerun()
@@ -951,8 +961,16 @@ elif st.session_state.page == "game":
         with col1:
             st.session_state.goal = st.text_input(t["goal_input"], st.session_state.goal)
         with col2:
-            currency = st.selectbox(t["currency"], [t["rub"], t["usd"]])
-        is_usd = (currency == t["usd"])
+            currency = st.selectbox(t["currency"], [t["rub"], t["usd"]], key="currency_widget")
+        
+        # Сохраняем выбор валюты в session_state, чтобы он не слетал
+        if currency == t["usd"]:
+            st.session_state.currency_choice = "usd"
+            is_usd = True
+        else:
+            st.session_state.currency_choice = "rub"
+            is_usd = False
+            
         symbol = "$" if is_usd else "₽"
         rate = 80 if is_usd else 1 # КУРС 80 РУБ ЗА 1 ДОЛЛАР
 
