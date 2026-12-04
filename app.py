@@ -237,9 +237,7 @@ texts = {
         "rub": "Рубли (₽)", "usd": "Доллары ($)", "target": "Сколько стоит?",
         "data_header": "2. Твои данные", "current": "Сколько есть сейчас?",
         "monthly": "Сколько можешь откладывать в месяц?", "custom": "Своё", "custom_input": "Введи сумму:",
-        "jobs_header": "3. Твоя работа", "jobs_header_teen": "3. Твоя подработка", 
-        "choose": "Выбери", "no": "Нет", "own_job": "Своя работа",
-        "salary": "Сколько ты зарабатываешь?", "result": "🏆 Твой результат", "calc_btn": "Рассчитать",
+        "result": "🏆 Твой результат", "calc_btn": "Рассчитать",
         "target_label": "Цель", "term_label": "Срок", "inflation_label": "С инфляцией",
         "inflation_info": "Инфляция — это подорожание денег в будущем.", "months": "мес.",
         "chart_month": "Месяц", "chart_balance": "Баланс", "you_at": "Ты на", "to_goal": "% к цели",
@@ -252,19 +250,10 @@ texts = {
         "next_step_1": "Попробуй добавить подработку, чтобы сократить срок.",
         "next_step_2": "Отлично! Теперь просто придерживайся плана.",
         "share_text": "Я накоплю на {goal} за {months} месяцев с Questalism! А ты сможешь? Проверь свои финансы: questalism-7uln.onrender.com",
-        "hustle_btn": "Сгенерировать идею",
-        "hustle_result": "Тебе подойдет: {idea}. Примерный доход: {income} {symbol}.",
-        "hustles": [("Выгул собак", 5000), ("Помощь с уроками", 6000), ("Курьер", 8000), ("Стриминг", 3000),
-                    ("Продажа вещей", 4000), ("Репетиторство", 10000), ("Компьютеры", 7000), ("Документы", 6000)],
-        "jobs": [("Нет", 0), ("Врач", 80000), ("Учитель", 50000), ("Инженер", 70000), ("Программист", 100000),
-                        ("Менеджер", 60000), ("Дизайнер", 65000), ("Маркетолог", 55000), ("Бухгалтер", 50000),
-                        ("Юрист", 90000), ("Своя работа", 0)],
-        "ach1": "🎯 Первый шаг — ты начал копить.", "ach2": "💎 Сберегатель — откладываешь больше $12.5 в месяц.",
+        "ach1": "🎯 Первый шаг — ты начал копить.", "ach2": "💎 Сберегатель — откладываешь больше $12.5 (1000 ₽) в месяц.",
         "ach3": "🥇 Четверть пути — ты прошёл 25% к цели.", "ach4": "🔥 Половина — ты на середине пути.",
         "ach5": "⭐ Почти у цели — осталось 25%.", "ach6": "🏆 Марафонец — твоя цель на год и больше.",
         "ach7": "🚀 Спринтер — ты добьешься цели меньше чем за 6 месяцев.",
-        "ach8": "💪 Работяга — у тебя есть дополнительный доход.",
-        "ach9": "👑 Высокий доход — ты зарабатываешь больше $125.",
         "ach10": "🎓 Школьник — ты учишься и копишь одновременно.",
         "milestone_10": "10% — Первый шаг", "milestone_25": "25% — Четверть пути", "milestone_50": "50% — Экватор",
         "milestone_75": "75% — Финиш близко", "milestone_100": "100% — Покупка!", "milestone_done": "✅ Пройдено",
@@ -382,9 +371,7 @@ texts = {
         "rub": "Rubles (₽)", "usd": "Dollars ($)", "target": "Cost?",
         "data_header": "2. Data", "current": "Current savings?",
         "monthly": "How much can you save per month?", "custom": "Custom", "custom_input": "Amount:",
-        "jobs_header": "3. Your job", "jobs_header_teen": "3. Your part-time job", 
-        "choose": "Choose", "no": "None", "own_job": "Own work",
-        "salary": "Earn?", "result": "🏆 Result", "calc_btn": "Calculate",
+        "result": "🏆 Result", "calc_btn": "Calculate",
         "target_label": "Goal", "term_label": "Term", "inflation_label": "Inflation",
         "inflation_info": "Inflation is price rise.", "months": "mo.",
         "chart_month": "Month", "chart_balance": "Balance", "you_at": "You at", "to_goal": "%",
@@ -396,18 +383,10 @@ texts = {
         "next_step": "👉 Next:", "next_step_1": "Add a job to speed up.",
         "next_step_2": "Great! Just stick to the plan.",
         "share_text": "I'll save for {goal} in {months} months with Questalism! Check: questalism-7uln.onrender.com",
-        "hustle_btn": "Generate idea", "hustle_result": "Try: {idea}. Income: {income} {symbol}.",
-        "hustles": [("Dog walking", 5000), ("Homework", 6000), ("Courier", 8000), ("Streaming", 3000),
-                    ("Selling", 4000), ("Tutor", 10000), ("PC help", 7000), ("Docs", 6000)],
-        "jobs": [("None", 0), ("Doctor", 80000), ("Teacher", 50000), ("Engineer", 70000), ("Programmer", 100000),
-                        ("Manager", 60000), ("Designer", 65000), ("Marketer", 55000), ("Accountant", 50000),
-                        ("Lawyer", 90000), ("Own work", 0)],
-        "ach1": "🎯 First step — you started saving.", "ach2": "💎 Saver — save over $12.5 per month.",
+        "ach1": "🎯 First step — you started saving.", "ach2": "💎 Saver — save over $12.5 (1000 ₽) per month.",
         "ach3": "🥇 Quarter — you are 25% to your goal.", "ach4": "🔥 Halfway — you are halfway there.",
         "ach5": "⭐ Almost — 25% left.", "ach6": "🏆 Marathoner — your goal is for a year or more.",
         "ach7": "🚀 Sprinter — you will reach your goal in less than 6 months.",
-        "ach8": "💪 Worker — you have extra income.",
-        "ach9": "👑 High income — you earn over $125.",
         "ach10": "🎓 Student — you study and save at the same time.",
         "milestone_10": "10%", "milestone_25": "25%", "milestone_50": "50%", "milestone_75": "75%",
         "milestone_100": "100%",
@@ -958,16 +937,7 @@ elif st.session_state.page == "game":
             st.rerun()
 
     if not st.session_state.hide_numbers:
-        user_type = st.radio(t["who"], [t["teen"], t["adult"]], horizontal=True)
-        
-        if user_type == t["teen"]:
-            jobs_list = t["hustles"]
-            jobs_header = t["jobs_header_teen"]
-        else:
-            jobs_list = t["jobs"]
-            jobs_header = t["jobs_header"]
-
-        # --- ВЕРНУЛИ КРАСИВУЮ ВЕРСТКУ БЕЗ st.form ---
+        # УДАЛЕНО: Выбор "Кто ты?" и "Подработка"
         st.header(t["goal_header"])
         col1, col2 = st.columns(2)
         with col1:
@@ -1018,36 +988,14 @@ elif st.session_state.page == "game":
             custom = st.number_input(t["custom_input"], min_value=1, value=st.session_state.monthly, step=100)
             st.session_state.monthly = custom
 
-        # --- ПОДРАБОТКА ---
-        st.header(jobs_header)
-        
-        # ИСПРАВЛЕНИЕ: Добавили seed, чтобы идеи менялись
-        if st.button(t["hustle_btn"]):
-            random.seed()
-            idea, income = random.choice(jobs_list)
-            if is_usd: income = income / rate
-            st.markdown(f'<div class="hustle-box">💡 {t["hustle_result"].format(idea=idea, income=f"{income:,.0f}", symbol=symbol)}</div>', unsafe_allow_html=True)
-
-        job_choice = st.selectbox(t["choose"], [j[0] for j in jobs_list])
-        base_salary = next((j[1] for j in jobs_list if j[0] == job_choice), 0)
-        if is_usd: base_salary = base_salary / rate
-
-        if job_choice in [t["own_job"]]:
-            st.session_state.extra = st.number_input(f"{t['salary']} ({symbol})", min_value=0, value=st.session_state.extra, step=1000)
-        elif job_choice != t["no"]:
-            st.session_state.extra = st.number_input(f"{t['salary']} ({symbol})", min_value=0, value=int(base_salary), step=1000)
-        else:
-            st.session_state.extra = 0
-
         symbol_display = symbol
-        total_monthly = st.session_state.monthly + st.session_state.extra
+        total_monthly = st.session_state.monthly # УДАЛЕНО: extra
 
     else:
         st.info(t["hide_mode_info"])
         symbol_display = "₽"
-        user_type = t["teen"]
-        total_monthly = st.session_state.monthly + st.session_state.extra
         is_usd = False
+        total_monthly = st.session_state.monthly
 
     # --- РАСЧЕТЫ ---
     st.header(t["result"])
@@ -1137,28 +1085,34 @@ elif st.session_state.page == "game":
         def milestone_status(percentage):
             return t["milestone_done"] if progress >= percentage else t["milestone_wait"]
 
-        st.markdown(
-            f'<div class="quest-level"><b>{t["milestone_10"]}</b> ({st.session_state.target * 0.1:,.0f} {symbol_display}) — {milestone_status(0.1)}</div>',
-            unsafe_allow_html=True)
-        st.markdown(
-            f'<div class="quest-level"><b>{t["milestone_25"]}</b> ({st.session_state.target * 0.25:,.0f} {symbol_display}) — {milestone_status(0.25)}</div>',
-            unsafe_allow_html=True)
-        st.markdown(
-            f'<div class="quest-level"><b>{t["milestone_50"]}</b> ({st.session_state.target * 0.5:,.0f} {symbol_display}) — {milestone_status(0.5)}</div>',
-            unsafe_allow_html=True)
-        st.markdown(
-            f'<div class="quest-level"><b>{t["milestone_75"]}</b> ({st.session_state.target * 0.75:,.0f} {symbol_display}) — {milestone_status(0.75)}</div>',
-            unsafe_allow_html=True)
-        st.markdown(
-            f'<div class="quest-level"><b>{t["milestone_100"]}</b> ({st.session_state.target:,.0f} {symbol_display}) — {milestone_status(1.0)}</div>',
-            unsafe_allow_html=True)
+        if not st.session_state.hide_numbers:
+            st.markdown(
+                f'<div class="quest-level"><b>{t["milestone_10"]}</b> ({st.session_state.target * 0.1:,.0f} {symbol_display}) — {milestone_status(0.1)}</div>',
+                unsafe_allow_html=True)
+            st.markdown(
+                f'<div class="quest-level"><b>{t["milestone_25"]}</b> ({st.session_state.target * 0.25:,.0f} {symbol_display}) — {milestone_status(0.25)}</div>',
+                unsafe_allow_html=True)
+            st.markdown(
+                f'<div class="quest-level"><b>{t["milestone_50"]}</b> ({st.session_state.target * 0.5:,.0f} {symbol_display}) — {milestone_status(0.5)}</div>',
+                unsafe_allow_html=True)
+            st.markdown(
+                f'<div class="quest-level"><b>{t["milestone_75"]}</b> ({st.session_state.target * 0.75:,.0f} {symbol_display}) — {milestone_status(0.75)}</div>',
+                unsafe_allow_html=True)
+            st.markdown(
+                f'<div class="quest-level"><b>{t["milestone_100"]}</b> ({st.session_state.target:,.0f} {symbol_display}) — {milestone_status(1.0)}</div>',
+                unsafe_allow_html=True)
+        else:
+            st.markdown(f'<div class="quest-level"><b>{t["milestone_10"]}</b> (***) — {milestone_status(0.1)}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="quest-level"><b>{t["milestone_25"]}</b> (***) — {milestone_status(0.25)}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="quest-level"><b>{t["milestone_50"]}</b> (***) — {milestone_status(0.5)}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="quest-level"><b>{t["milestone_75"]}</b> (***) — {milestone_status(0.75)}</div>', unsafe_allow_html=True)
+            st.markdown(f'<div class="quest-level"><b>{t["milestone_100"]}</b> (***) — {milestone_status(1.0)}</div>', unsafe_allow_html=True)
 
         st.header(t["achievements"])
         ach_conditions = [
             (progress > 0.01, t["ach1"]), (total_monthly >= (1000/rate), t["ach2"]), (progress >= 0.25, t["ach3"]),
             (progress >= 0.5, t["ach4"]), (progress >= 0.75, t["ach5"]), (months >= 12, t["ach6"]),
-            (months < 6, t["ach7"]), (st.session_state.extra > 0, t["ach8"]), (total_monthly >= (10000/rate), t["ach9"]),
-            (user_type == t["teen"], t["ach10"]),
+            (months < 6, t["ach7"]), (user_type == t["teen"], t["ach10"]),
         ]
         for unlocked, text_ach in ach_conditions:
             css_class = "achievement" if unlocked else "achievement-locked"
