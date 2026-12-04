@@ -254,7 +254,6 @@ texts = {
         "ach3": "🥇 Четверть пути — ты прошёл 25% к цели.", "ach4": "🔥 Половина — ты на середине пути.",
         "ach5": "⭐ Почти у цели — осталось 25%.", "ach6": "🏆 Марафонец — твоя цель на год и больше.",
         "ach7": "🚀 Спринтер — ты добьешься цели меньше чем за 6 месяцев.",
-        "ach10": "🎓 Школьник — ты учишься и копишь одновременно.",
         "milestone_10": "10% — Первый шаг", "milestone_25": "25% — Четверть пути", "milestone_50": "50% — Экватор",
         "milestone_75": "75% — Финиш близко", "milestone_100": "100% — Покупка!", "milestone_done": "✅ Пройдено",
         "milestone_wait": "🔒 Впереди", "why_save": "Почему важно копить",
@@ -387,7 +386,6 @@ texts = {
         "ach3": "🥇 Quarter — you are 25% to your goal.", "ach4": "🔥 Halfway — you are halfway there.",
         "ach5": "⭐ Almost — 25% left.", "ach6": "🏆 Marathoner — your goal is for a year or more.",
         "ach7": "🚀 Sprinter — you will reach your goal in less than 6 months.",
-        "ach10": "🎓 Student — you study and save at the same time.",
         "milestone_10": "10%", "milestone_25": "25%", "milestone_50": "50%", "milestone_75": "75%",
         "milestone_100": "100%",
         "milestone_done": "✅ Done", "milestone_wait": "🔒 Ahead",
@@ -1112,7 +1110,7 @@ elif st.session_state.page == "game":
         ach_conditions = [
             (progress > 0.01, t["ach1"]), (total_monthly >= (1000/rate), t["ach2"]), (progress >= 0.25, t["ach3"]),
             (progress >= 0.5, t["ach4"]), (progress >= 0.75, t["ach5"]), (months >= 12, t["ach6"]),
-            (months < 6, t["ach7"]), (user_type == t["teen"], t["ach10"]),
+            (months < 6, t["ach7"])
         ]
         for unlocked, text_ach in ach_conditions:
             css_class = "achievement" if unlocked else "achievement-locked"
