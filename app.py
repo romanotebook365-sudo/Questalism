@@ -1106,7 +1106,7 @@ elif st.session_state.page == "game":
             st.markdown(f'<div class="quest-level"><b>{t["milestone_75"]}</b> (***) — {milestone_status(0.75)}</div>', unsafe_allow_html=True)
             st.markdown(f'<div class="quest-level"><b>{t["milestone_100"]}</b> (***) — {milestone_status(1.0)}</div>', unsafe_allow_html=True)
 
-                st.header(t["achievements"])
+        st.header(t["achievements"])
         
         if not st.session_state.hide_numbers:
             ach_conditions = [
@@ -1123,7 +1123,7 @@ elif st.session_state.page == "game":
             for text_ach in ach_conditions:
                 st.markdown(f'<div class="achievement-locked">{text_ach}</div>', unsafe_allow_html=True)
 
-                st.info(f"{t['next_step']} {t['next_step_1']}")
+        st.info(f"{t['next_step']} {t['next_step_1']}")
 
         st.write("---")
 
