@@ -576,6 +576,17 @@ stats = update_streak_and_xp(user_name)
  level, shared, max_streak, max_level, current_avatar, chest_claimed, streak_freeze,
  daily_quest_calc, daily_quest_read, last_daily_reset) = stats
 
+# --- ИСПРАВЛЕНИЕ БАГА С СОВЕТОМ ДНЯ (ГЛОБАЛЬНЫЙ СБРОС) ---
+today_str = date.today().isoformat()
+if last_daily_reset != today_str:
+    with engine.begin() as conn:
+        conn.execute(text(
+            "UPDATE users SET daily_quest_calc = FALSE, daily_quest_read = FALSE, last_daily_reset = :d WHERE name = :name"),
+                     {"d": today_str, "name": user_name})
+    st.cache_data.clear()
+    daily_quest_calc = False
+    daily_quest_read = False
+
 st.set_page_config(page_title="Questalism", page_icon="💰", layout="wide")
 
 # --- ДИЗАЙН ---
@@ -875,9 +886,10 @@ elif st.session_state.page == "league":
                 if opp_stats:
                     o_xp, o_crys, o_streak, o_av = opp_stats
                     col_o1, col_o2, col_o3 = st.columns(3)
-                    col_o1.metric(f"⭐ {t['dash_xp']}", f"{o_xp}") # ИСПРАВЛЕНИЕ: Добавили звезду
+                    col_o1.metric(f"⭐ {t['dash_xp']}", f"{o_xp}")
                     col_o2.metric(f"💎 {t['crystals_label']}", f"{o_crys}")
-                    col_o3.metric("🔥", f"{o_streak} {t['days']}")
+                    # ИСПРАВЛЕНИЕ: Теперь "дней" пишется сверху (в заголовке метрики)
+                    col_o3.metric(f"🔥 {t['days'].capitalize()}", f"{o_streak}") 
                     st.write(f"{t['avatar_label']}: {o_av}")
                 
                 # --- НАПОМИНАНИЯ (Б) ---
