@@ -1106,20 +1106,24 @@ elif st.session_state.page == "game":
             st.markdown(f'<div class="quest-level"><b>{t["milestone_75"]}</b> (***) — {milestone_status(0.75)}</div>', unsafe_allow_html=True)
             st.markdown(f'<div class="quest-level"><b>{t["milestone_100"]}</b> (***) — {milestone_status(1.0)}</div>', unsafe_allow_html=True)
 
-        st.header(t["achievements"])
-        ach_conditions = [
-            (progress > 0.01, t["ach1"]), (total_monthly >= (1000/rate), t["ach2"]), (progress >= 0.25, t["ach3"]),
-            (progress >= 0.5, t["ach4"]), (progress >= 0.75, t["ach5"]), (months >= 12, t["ach6"]),
-            (months < 6, t["ach7"])
-        ]
-        for unlocked, text_ach in ach_conditions:
-            css_class = "achievement" if unlocked else "achievement-locked"
-            st.markdown(f'<div class="{css_class}">{text_ach}</div>', unsafe_allow_html=True)
-
-        if st.session_state.extra == 0:
-            st.info(f"{t['next_step']} {t['next_step_1']}")
+                st.header(t["achievements"])
+        
+        if not st.session_state.hide_numbers:
+            ach_conditions = [
+                (progress > 0.01, t["ach1"]), (total_monthly >= (1000/rate), t["ach2"]), (progress >= 0.25, t["ach3"]),
+                (progress >= 0.5, t["ach4"]), (progress >= 0.75, t["ach5"]), (months >= 12, t["ach6"]),
+                (months < 6, t["ach7"])
+            ]
+            for unlocked, text_ach in ach_conditions:
+                css_class = "achievement" if unlocked else "achievement-locked"
+                st.markdown(f'<div class="{css_class}">{text_ach}</div>', unsafe_allow_html=True)
         else:
-            st.success(f"{t['next_step']} {t['next_step_2']}")
+            # Если цифры скрыты, просто показываем серые заглушки для всех ачивок
+            ach_conditions = [t["ach1"], t["ach2"], t["ach3"], t["ach4"], t["ach5"], t["ach6"], t["ach7"]]
+            for text_ach in ach_conditions:
+                st.markdown(f'<div class="achievement-locked">{text_ach}</div>', unsafe_allow_html=True)
+
+                st.info(f"{t['next_step']} {t['next_step_1']}")
 
         st.write("---")
 
