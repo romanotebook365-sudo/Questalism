@@ -175,11 +175,11 @@ def complete_quest(name, quest_name, reward_xp, reward_crystals):
     with engine.begin() as conn:
         if quest_name == "calc":
             conn.execute(text(
-                "UPDATE users SET quest_calc = 1, xp = xp + :rx, crystals = crystals + :rc, daily_quest_calc = TRUE WHERE name = :name"),
+                "UPDATE users SET quest_calc = 1, xp = xp + :rx, crystals = crystals + :rc WHERE name = :name"),
                          {"rx": reward_xp, "rc": reward_crystals, "name": name})
         elif quest_name == "read":
             conn.execute(text(
-                "UPDATE users SET quest_read = 1, xp = xp + :rx, crystals = crystals + :rc, daily_quest_read = TRUE WHERE name = :name"),
+                "UPDATE users SET quest_read = 1, xp = xp + :rx, crystals = crystals + :rc WHERE name = :name"),
                          {"rx": reward_xp, "rc": reward_crystals, "name": name})
         elif quest_name == "share":
             conn.execute(text("UPDATE users SET shared = 1, crystals = crystals + :rc WHERE name = :name"),
@@ -273,7 +273,8 @@ texts = {
         "psy5": "• Прощение: если потратил лишнее — не ругай себя.",
         "feature": "💡 Совет дня", "feature_btn": "Получить совет",
         "tips": ["Начни с 100 рублей.", "Запиши цель.", "Сравни себя с собой вчерашним.", "Отложи 10%.",
-                 "Не жди понедельника."],
+                 "Не жди понедельника.", "Не сравнивай себя с другими.", "Маленькие шаги ведут к большим целям.",
+                 "Записывай все траты.", "Откажись от одной ненужной подписки.", "Визуализируй свою мечту каждый день."],
         "dash_hello": "Привет, {name}!", "dash_level": "Уровень", "dash_xp": "Очков опыта", "dash_daily": "📅 Задания дня",
         "streak_label": "Стрик", "days": "дней", "crystals_label": "Кристаллов", "league_title": "🏆 Рейтинг",
         "league_desc": "Соревнуйся с другими!",
@@ -393,7 +394,7 @@ texts = {
         "spend_less": "Spend less", "spend1": "• 24-hour rule: if you want an impulse buy, wait a day.", "spend2": "• Shopping list: go to the store only with a list.", "spend3": "• Coffee at home: make drinks yourself.", "spend4": "• Subscriptions: check which services you actually use.", "spend5": "• Impulse: don't buy when you're angry.",
         "psychology": "Psychology", "psy1": "• Automation: save money immediately.", "psy2": "• Visualization: put a picture of your goal somewhere visible.", "psy3": "• Small steps: better to save $1 than 0.", "psy4": "• Support: tell a friend about your goal.", "psy5": "• Forgiveness: if you overspent, don't beat yourself up.",
         "feature": "💡 Tip", "feature_btn": "Get tip",
-        "tips": ["Start with $1.", "Write goal.", "Compare to self.", "Save 10%.", "Start today."],
+        "tips": ["Start with $1.", "Write goal.", "Compare to self.", "Save 10%.", "Start today.", "Don't compare yourself to others.", "Small steps lead to big goals.", "Track all expenses.", "Cancel one unnecessary subscription.", "Visualize your dream every day."],
         "dash_hello": "Hello, {name}!", "dash_level": "Level", "dash_xp": "Experience points", "dash_daily": "📅 Daily Quests",
         "streak_label": "Streak", "days": "days", "crystals_label": "Crystals", "league_title": "🏆 Rating",
         "league_desc": "Compete with others!",
@@ -553,17 +554,6 @@ stats = update_streak_and_xp(user_name)
  level, shared, max_streak, max_level, current_avatar, chest_claimed, streak_freeze,
  daily_quest_calc, daily_quest_read, last_daily_reset) = stats
 
-# --- ИСПРАВЛЕНИЕ БАГА С СОВЕТОМ ДНЯ (ГЛОБАЛЬНЫЙ СБРОС) ---
-today_str = date.today().isoformat()
-if last_daily_reset != today_str:
-    with engine.begin() as conn:
-        conn.execute(text(
-            "UPDATE users SET daily_quest_calc = FALSE, daily_quest_read = FALSE, last_daily_reset = :d WHERE name = :name"),
-                     {"d": today_str, "name": user_name})
-    st.cache_data.clear()
-    daily_quest_calc = False
-    daily_quest_read = False
-
 st.set_page_config(page_title="Questalism", page_icon="💰", layout="wide")
 
 # --- ДИЗАЙН ---
@@ -665,7 +655,7 @@ with col_xp: st.write(f"⭐ **{xp} {t['dash_xp']}**")
 with col_cryst: st.write(f"💎 **{crystals} {t['crystals_label']}**")
 
 if "page" not in st.session_state: st.session_state.page = "home"
-if "currency_choice" not in st.session_state: st.session_state.currency_choice = "rub" # ИСПРАВЛЕНИЕ: Сохраняем валюту в session_state
+if "currency_choice" not in st.session_state: st.session_state.currency_choice = "rub"
 
 def nav_button(text, page_name, current_page):
     if page_name == current_page:
@@ -732,28 +722,6 @@ if st.session_state.page == "home":
                 st.markdown(f'<div class="{css_class}">{day_str}</div>', unsafe_allow_html=True)
 
         st.write("---")
-        st.subheader(t["daily_quests_title"])
-        
-        # Сброс заданий (БЕЗ МОРГАНИЯ) - ТЕПЕРЬ СРАБАТЫВАЕТ ВЕЗДЕ
-        today_str = date.today().isoformat()
-        if last_daily_reset != today_str:
-            with engine.begin() as conn:
-                conn.execute(text(
-                    "UPDATE users SET daily_quest_calc = FALSE, daily_quest_read = FALSE, last_daily_reset = :d WHERE name = :name"),
-                             {"d": today_str, "name": user_name})
-            st.cache_data.clear()
-            daily_quest_calc = False
-            daily_quest_read = False
-
-        # --- СУНДУКИ (А) ---
-        st.markdown(f"{'✅' if True else '❌'} {t['quest_login']} 🎁")
-        st.markdown(f"{'✅' if daily_quest_calc else '❌'} {t['quest_calc_task']} {'🎁' if daily_quest_calc else ''}")
-        st.markdown(f"{'✅' if daily_quest_read else '❌'} {t['quest_read_task']} {'🎁' if daily_quest_read else ''}")
-
-        if daily_quest_calc and daily_quest_read:
-            st.success("🎁 Все задания выполнены! Бонус +50 XP")
-
-        st.write("---")
         
         # --- КАРТОЧКИ РЕКОРДОВ (Г) ---
         st.subheader(t["records_title"])
@@ -796,7 +764,7 @@ if st.session_state.page == "home":
         </div>
         """, unsafe_allow_html=True)
 
-        if last_challenge != today_str:
+        if last_challenge != date.today().isoformat():
             if st.button(chal_btn, key="claim_challenge", use_container_width=True):
                 claim_daily_challenge(user_name)
                 st.balloons()
@@ -865,7 +833,6 @@ elif st.session_state.page == "league":
                     col_o1, col_o2, col_o3 = st.columns(3)
                     col_o1.metric(f"⭐ {t['dash_xp']}", f"{o_xp}")
                     col_o2.metric(f"💎 {t['crystals_label']}", f"{o_crys}")
-                    # ИСПРАВЛЕНИЕ: Теперь "дней" пишется сверху (в заголовке метрики)
                     col_o3.metric(f"🔥 {t['days'].capitalize()}", f"{o_streak}") 
                     st.write(f"{t['avatar_label']}: {o_av}")
                 
@@ -1118,7 +1085,6 @@ elif st.session_state.page == "game":
                 css_class = "achievement" if unlocked else "achievement-locked"
                 st.markdown(f'<div class="{css_class}">{text_ach}</div>', unsafe_allow_html=True)
         else:
-            # Если цифры скрыты, просто показываем серые заглушки для всех ачивок
             ach_conditions = [t["ach1"], t["ach2"], t["ach3"], t["ach4"], t["ach5"], t["ach6"], t["ach7"]]
             for text_ach in ach_conditions:
                 st.markdown(f'<div class="achievement-locked">{text_ach}</div>', unsafe_allow_html=True)
@@ -1320,7 +1286,7 @@ elif st.session_state.page == "shop":
 # СТРАНИЦА 4: БАЗА ЗНАНИЙ (ОБЪЕДИНЕНА СО СЛОВАРЕМ)
 # ==========================================
 elif st.session_state.page == "knowledge":
-    if "current_tip" not in st.session_state: st.session_state.current_tip = None # ИСПРАВЛЕНИЕ ОШИБКИ
+    if "current_tip" not in st.session_state: st.session_state.current_tip = 0 # ИСПРАВЛЕНИЕ ДЛЯ КАРУСЕЛИ
     
     st.title(t["dict_title"])
     st.write(t["dict_desc"])
@@ -1362,19 +1328,34 @@ elif st.session_state.page == "knowledge":
     st.divider()
     st.header(t["feature"])
 
-    if quest_read == 1:
-        st.success(t["quest_read_done"])
-        if st.session_state.current_tip:
-            st.success(f"💡 {st.session_state.current_tip}")
-    else:
+    # --- КАРУСЕЛЬ СОВЕТОВ ---
+    tips_list = t["tips"]
+    num_tips = len(tips_list)
+    
+    # Убедимся, что индекс не выходит за пределы
+    if st.session_state.current_tip >= num_tips:
+        st.session_state.current_tip = 0
+
+    col1, col2, col3 = st.columns([1, 8, 1])
+    with col1:
+        if st.button("⬅️", key="prev_tip"):
+            st.session_state.current_tip = (st.session_state.current_tip - 1) % num_tips
+            st.rerun()
+    with col3:
+        if st.button("➡️", key="next_tip"):
+            st.session_state.current_tip = (st.session_state.current_tip + 1) % num_tips
+            st.rerun()
+    
+    with col2:
+        st.info(f"💡 {tips_list[st.session_state.current_tip]}")
+
+    if quest_read == 0:
         if st.button(t["btn_claim_read"]):
-            st.session_state.current_tip = random.choice(t["tips"])
             complete_quest(user_name, "read", 20, 5)
             st.balloons()
             st.rerun()
-
-        if st.session_state.current_tip:
-            st.success(f"💡 {st.session_state.current_tip}")
+    else:
+        st.success(t["quest_read_done"])
 
     st.write("---")
     st.success(t["wish"])
